@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>NOVA|Weather Cast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+<div class="nova-header">
+<div class="brand-area">
+<div class="web-name">NOVA WEATHER-CAST DASHBOARD</div>
+<div class="header-info-row">
+<div class="info-pill"><span>⚡<strong>Real-Time-Weather</strong></span></div>
+<div class="info-pill"><span>📡<strong>Live-Forecasting</strong></span></div>
+<div class="info-pill"><span>🗺️<strong>Interactive-Radar-Map</strong></span></div>
+<div class="info-pill"><span>💨<strong>Air-Clarity-Index</strong></span></div>
+</div>
+</div>
+<div class="header-stats-mini">
+<div class="live-badge"><div class="pulse-dot"></div> LIVE STREAM ·WEATHER</div>
+</div>
+</div>
+<div class="weather-grid">
+<div class="left-panel">
+<div class="glass-card">
+<div class="card-header"><span>🔍</span> DISCOVER</div>
+<div class="search-group">
+<input type="text" id="cityInput" />
+<button id="searchBtn" class="btn-primary">Go</button>
+</div>
+<button id="locateBtn" class="btn-location">📍 Use my location</button>
+<div id="locationWeather"></div>
+</div>
+<div class="glass-card">
+<div class="card-header"><span>🌆</span> EXPLORE CITIES</div>
+<div class="city-scroll-area">
+<div class="city-grid" id="cityGrid"></div>
+</div>
+</div>
+</div>
+<div class="right-panel">
+<div class="weather-hero-card" id="mainWeatherArea">
+<div class="weather-flex">
+<div>
+<div class="city-name-big" id="weatherCity">—</div>
+<div class="temp-big" id="tempValue">--°C</div>
+<div class="desc-weather" id="weatherDesc">awaiting update</div>
+</div>
+<div id="weatherIcon" style="font-size: 4.6rem; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));">🌎</div>
+</div>
+<div class="mini-stats" id="essentialsBlock"></div>
+</div>
+<div class="forecast-module">
+<div class="section-title-sm">⟡ 5‑HOUR FORECAST WINDOW</div>
+<div id="forecastContainer" class="forecast-horizontal"></div>
+</div>
+<div class="aqi-simple-card">
+<div class="aqi-header-row">
+<div class="section-title-sm" style="margin-bottom:0;">🌬️ AIR QUALITY</div>
+<div id="aqiLabel" class="aqi-level">—</div>
+</div>
+<div class="aqi-bar-bg"><div id="aqiFillBar" class="aqi-fill" style="width:0%"></div></div>
+<div class="aqi-footnote" id="aqiMessage">Real-time clarity index</div>
+</div>
+</div>
+</div>
+<div class="map-container">
+<div id="map"></div>
+</div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
